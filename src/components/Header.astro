@@ -5,6 +5,13 @@ interface Props {
   whatsapp: string;
 }
 const { whatsapp } = Astro.props;
+const links = [
+  { href: "#jadwal", label: "Jadwal" },
+  { href: "#divisi", label: "Divisi" },
+  { href: "#lokasi", label: "Lokasi" },
+  { href: "#kontak", label: "Kontak" },
+  { href: whatsapp, label: "WhatsApp ↗" },
+];
 ---
 
 <header>
@@ -12,172 +19,125 @@ const { whatsapp } = Astro.props;
     <img src={mark} width="30" height="40" alt="" />
     Hebron<br />Family Church
   </div>
-  <nav aria-label="Utama">
-    <a href="#jadwal">Jadwal</a>
-    <a href="#divisi">Divisi</a>
-    <a href="#lokasi">Lokasi</a>
-    <a href="#kontak">Kontak</a>
-    <a href={whatsapp}>WhatsApp ↗</a>
+  <nav class="desktop-navigation" aria-label="Utama">
+    {links.map(({ href, label }) => <a href={href}>{label}</a>)}
   </nav>
-  <button hidden id="open-menu" aria-label="Buka menu" aria-controls="mobile-menu"
-    aria-haspopup="dialog" aria-expanded="false">
-    <svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26" stroke="currentColor" stroke-width="2">
-      <path d="M2 6h22M2 13h22M2 20h22" />
-    </svg>
-  </button>
+  <details class="navigation-disclosure">
+    <summary aria-label="Menu">
+      <svg class="menu-icon" aria-hidden="true" width="26" height="26" viewBox="0 0 26 26" stroke="currentColor" stroke-width="2">
+        <path d="M2 6h22M2 13h22M2 20h22" />
+      </svg>
+      <svg class="close-icon" aria-hidden="true" width="26" height="26" viewBox="0 0 26 26" stroke="currentColor" stroke-width="2">
+        <path d="M4 4l18 18M22 4 4 22" />
+      </svg>
+    </summary>
+    <nav aria-label="Utama">
+      {links.map(({ href, label }) => <a href={href}>{label}</a>)}
+    </nav>
+  </details>
 </header>
 
-<dialog id="mobile-menu" aria-labelledby="menu-title">
-  <div class="menu-panel">
-    <div class="menu-heading">
-      <strong id="menu-title">Menu</strong>
-      <button aria-label="Tutup menu">
-        <svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26" stroke="currentColor" stroke-width="2">
-          <path d="M4 4l18 18M22 4 4 22" />
-        </svg>
-      </button>
-    </div>
-  </div>
-</dialog>
-
 <script>
-  const trigger = document.querySelector<HTMLButtonElement>("#open-menu")!;
-  const menu = document.querySelector<HTMLDialogElement>("#mobile-menu")!;
-  const panel = menu.querySelector(".menu-panel")!;
-  const nav = document.querySelector("header nav")!;
-  const mobile = matchMedia("(max-width: 720px)");
+  const navigation = document.querySelector<HTMLDetailsElement>(".navigation-disclosure")!;
+  const summary = navigation.querySelector("summary")!;
 
-  // Keep a single set of links and leave them in the header without JavaScript.
-  function updateLayout() {
-    if (mobile.matches) {
-      panel.append(nav);
-      trigger.hidden = false;
-    } else {
-      menu.close();
-      trigger.hidden = true;
-      trigger.before(nav);
-    }
-  }
-
-  trigger.addEventListener("click", () => {
-    menu.showModal();
-    trigger.setAttribute("aria-expanded", "true");
-  });
-  menu.addEventListener("close", () => trigger.setAttribute("aria-expanded", "false"));
-  menu.addEventListener("click", (event) => {
-    const target = event.target;
-    if (target === menu || (target instanceof Element && target.closest("button, a"))) {
-      menu.close();
+  navigation.addEventListener("click", (event) => {
+    if (event.target instanceof Element && event.target.closest("a")) {
+      navigation.open = false;
     }
   });
-  mobile.addEventListener("change", updateLayout);
-  updateLayout();
+
+  navigation.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && navigation.open) {
+      event.preventDefault();
+      navigation.open = false;
+      summary.focus();
+    }
+  });
+
+  document.addEventListener("click", (event) => {
+    if (navigation.open && event.target instanceof Node && !navigation.contains(event.target)) {
+      navigation.open = false;
+    }
+  });
 </script>
 
 <style>
-  button {
-    padding: 9px;
-    margin-right: -9px;
-    color: inherit;
-    background: transparent;
-    border: 0;
-    cursor: pointer;
+  .navigation-disclosure {
+    display: none;
   }
-  button svg {
-    display: block;
-  }
-  button:focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 2px;
-  }
-  :global(html:has(#mobile-menu[open])) {
-    overflow: hidden;
-  }
-  dialog {
-    position: fixed;
-    inset: 0 0 0 auto;
-    width: min(86vw, 380px);
-    max-width: none;
-    height: 100%;
-    max-height: none;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    background: #10303f;
-    color: #f8f6ea;
-    overscroll-behavior: contain;
-  }
-  dialog::backdrop {
-    background: #04141eb3;
-  }
-  .menu-panel {
-    min-height: 100%;
-    padding: 18px 24px max(28px, env(safe-area-inset-bottom));
-  }
-  .menu-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    color: #83ccc5;
-    font-size: 13px;
-    letter-spacing: .14em;
-    text-transform: uppercase;
-    padding-bottom: 18px;
-    border-bottom: 1px solid #f8f6ea45;
-  }
-  .menu-heading button {
-    color: #f8f6ea;
-  }
-  dialog nav {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-  }
-  dialog nav a:not(:last-child) {
-    justify-content: space-between;
-    padding-block: clamp(10px, 2.2svh, 22px);
-    border-bottom: 1px solid #f8f6ea30;
-    font: 400 clamp(32px, 9vw, 42px)/1.15 "Instrument Serif", serif;
-  }
-  dialog nav a:not(:last-child)::after {
-    content: "";
-    width: 9px;
-    height: 9px;
-    margin-right: 5px;
-    border: solid #83ccc5;
-    border-width: 1.5px 1.5px 0 0;
-    transform: rotate(45deg);
-  }
-  dialog nav a:last-child {
-    justify-content: center;
-    margin-top: 32px;
-    min-height: 52px;
-    background: #f8f6ea;
-    color: #173f55;
-    border: none;
-    outline-color: #f8f6ea;
-  }
-  dialog nav a:last-child:hover {
-    background: #83ccc5;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    dialog, dialog::backdrop {
-      transition: transform .32s ease, opacity .32s ease,
-        display .32s allow-discrete, overlay .32s allow-discrete;
+  @media (max-width: 720px) {
+    .desktop-navigation {
+      display: none;
     }
-    dialog:not([open]) {
-      transform: translateX(100%);
+    .navigation-disclosure {
+      display: block;
     }
-    dialog:not([open])::backdrop {
-      opacity: 0;
+    summary {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      margin-right: -9px;
+      list-style: none;
+      cursor: pointer;
     }
-    @starting-style {
-      dialog[open] {
-        transform: translateX(100%);
-      }
-      dialog[open]::backdrop {
-        opacity: 0;
-      }
+    summary::-webkit-details-marker {
+      display: none;
+    }
+    summary:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+    }
+    .close-icon,
+    details[open] .menu-icon {
+      display: none;
+    }
+    details[open] .close-icon {
+      display: block;
+    }
+    details nav {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      width: min(100%, 380px);
+      max-height: calc(100vh - 81px);
+      max-height: calc(100dvh - 81px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      padding: 8px 24px 24px;
+      background: #10303f;
+      box-shadow: 0 12px 28px #04141e55;
+    }
+    details nav a:not(:last-child) {
+      justify-content: space-between;
+      padding-block: 10px;
+      border-bottom: 1px solid #f8f6ea30;
+      font: 400 clamp(28px, 8vw, 38px)/1.15 "Instrument Serif", serif;
+    }
+    details nav a:not(:last-child)::after {
+      content: "";
+      width: 9px;
+      height: 9px;
+      margin-right: 5px;
+      border: solid #83ccc5;
+      border-width: 1.5px 1.5px 0 0;
+      transform: rotate(45deg);
+    }
+    details nav a:last-child {
+      justify-content: center;
+      margin-top: 20px;
+      min-height: 48px;
+      background: #f8f6ea;
+      color: #173f55;
+      border: none;
+      outline-color: #f8f6ea;
+    }
+    details nav a:last-child:hover {
+      background: #83ccc5;
     }
   }
 </style>

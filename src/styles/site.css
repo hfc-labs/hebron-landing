@@ -405,11 +405,6 @@ footer {
   font-size: 13px;
   text-wrap: balance;
 }
-@media (max-width: 720px) {
-  header nav a:not(:last-child, [href="#lokasi"]) {
-    display: none;
-  }
-}
 @media (min-width: 900px) {
   #lokasi section,
   #kontak {
