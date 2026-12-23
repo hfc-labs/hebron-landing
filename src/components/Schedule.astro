@@ -1,0 +1,47 @@
+---
+import Flame from "./Flame.astro";
+
+const days = [
+  {
+    day: "Setiap Minggu",
+    services: [
+      { time: "07:30", name: "Ibadah Raya 1" },
+      {
+        time: "10:00",
+        name: "Ibadah Raya 2",
+        note: "Ibadah anak di jam yang sama",
+        live: "https://www.instagram.com/gpdigadingserpong/live",
+      },
+      { time: "17:30", name: "Ibadah Raya 3" },
+    ],
+  },
+  {
+    day: "Setiap Jumat",
+    services: [{ time: "19:00", name: "Doa Umum" }],
+  },
+];
+---
+
+<div id="jadwal">
+  <Flame />
+  <section>
+    <h2>Jadwal Ibadah</h2>
+    <div>
+      {days.map(({ day, services }) => (
+        <>
+          <h3>{day}</h3>
+          {services.map(({ time, name, note, live }) => (
+            <article>
+              <time datetime={time}>{time.replace(":", ".")} <small>WIB</small></time>
+              <div>
+                {name}
+                {note && <><br /><small>{note}</small></>}
+                {live && <><br /><a href={live}>Live streaming ↗</a></>}
+              </div>
+            </article>
+          ))}
+        </>
+      ))}
+    </div>
+  </section>
+</div>

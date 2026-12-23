@@ -1,0 +1,43 @@
+---
+const icons = {
+  sprout: [
+    "M19 35V24C19 14 27 7 38 7Q37 23 19 24M19 28Q4 28 3 14Q17 14 19 28M19 24L29 15",
+    "M9 37Q18 33 30 37",
+  ],
+  sunrise: [
+    "M2 27H38M6 32H29M15 37H34M9 27a11 11 0 0 1 22 0",
+    "M20 4V10M5 10L10 15M35 10L30 15M2 20L5 21M38 20L35 21",
+  ],
+  book: [
+    "M20 13Q13 7 3 9V32Q13 30 20 36Q27 30 37 32V9Q27 7 20 13V36M8 16Q12 16 15 18M8 22Q12 22 15 24",
+    "M29 15V26M25 19H33",
+  ],
+  pillar: [
+    "M6 6H34L31 12H9ZM11 12V31H29V12M7 36L9 31H31L33 36Z",
+    "M17 16V27M23 16V27",
+  ],
+  house: [
+    "M2 19L20 4L38 19M7 16V35H33V16",
+    "M20 28C17 26 13 23 14 20Q16 16 20 20Q24 16 26 20C27 23 23 26 20 28Z",
+  ],
+  mountains: [
+    "M2 33L16 9L30 33ZM23 21L28 14L39 33H30M11 18L15 21L18 18L22 20",
+    "M31 8a3 3 0 1 1-6 0a3 3 0 1 1 6 0",
+  ],
+  flower: [
+    "M20 24Q12 17 20 4Q28 17 20 24ZM20 24Q6 25 5 11Q12 11 16 16M20 24Q34 25 35 11Q28 11 24 16M20 24V37",
+    "M20 37Q9 37 7 28Q18 28 20 37ZM20 37Q31 37 33 28Q22 28 20 37Z",
+  ],
+};
+
+interface Props {
+  name: keyof typeof icons;
+}
+const [outline, accent] = icons[Astro.props.name];
+---
+
+<svg aria-hidden="true" width="40" height="40" viewBox="0 0 40 40" fill="none"
+  stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  <path d={outline} />
+  <path d={accent} stroke="#fa5a23" />
+</svg>

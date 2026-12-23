@@ -1,0 +1,62 @@
+---
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Schedule from "../components/Schedule.astro";
+import Divisions from "../components/Divisions.astro";
+import Directions from "../components/Directions.astro";
+import Contact from "../components/Contact.astro";
+import icon from "../../hebron.svg?url";
+import photo from "../../hero-placeholder.jpg?url";
+import "../styles/site.css";
+import "../styles/intro.css";
+
+const whatsapp = "https://wa.me/6281387243736?text=Shalom%2C%20saya%20ingin%20bertanya%20tentang%20Hebron%20Family%20Church.";
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="Gereja keluarga di Gading Serpong. Ibadah Raya setiap Minggu pukul 07.30, 10.00, dan 17.30 WIB." />
+    <link rel="icon" href={icon} />
+    <link rel="preload" href={photo} as="image" fetchpriority="high" />
+    <title>Hebron Family Church — GPdI Hebron Gading Serpong</title>
+    <script is:inline>
+      // Opt into motion before first paint. Without JS the finished page is visible.
+      const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+      if (!location.hash && motion.matches) {
+        const root = document.documentElement;
+        const controller = new AbortController();
+        const finish = () => {
+          root.classList.remove("opening");
+          controller.abort();
+        };
+        root.classList.add("opening");
+        motion.addEventListener("change", finish, { signal: controller.signal });
+        for (const event of ["click", "keydown", "scroll", "wheel", "touchmove", "pagehide"]) {
+          window.addEventListener(event, finish, { passive: true, signal: controller.signal });
+        }
+        window.addEventListener("animationend", (event) => {
+          if (event.animationName === "banner-fade" && event.target.matches("#handwriting .verse")) {
+            finish();
+          }
+        }, { signal: controller.signal });
+      }
+    </script>
+  </head>
+  <body>
+    <Header whatsapp={whatsapp} />
+    <main>
+      <Hero />
+      <Schedule />
+      <Divisions />
+      <Directions />
+      <Contact whatsapp={whatsapp} />
+    </main>
+    <footer>Hebron Family Church · GPdI Hebron Gading Serpong</footer>
+    <script>
+      import "../scripts/scroll.js";
+    </script>
+  </body>
+</html>

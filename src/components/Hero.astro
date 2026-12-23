@@ -1,0 +1,32 @@
+---
+import ChristmasBanner from "./ChristmasBanner.astro";
+import markSvg from "../../hebron-white.svg?raw";
+---
+
+<section class="hero">
+  <div class="hero-photo" aria-hidden="true"></div>
+  <div class="intro" aria-hidden="true">
+    <div class="signature">
+      <div class="mark">
+        <Fragment set:html={markSvg} />
+        <i class="glint"></i>
+      </div>
+      <span>Hebron Family Church</span>
+    </div>
+  </div>
+
+  <div class="hero-copy">
+    <h1 lang="en">
+      <span>United</span> <span>as</span> <em><span>One</span> <span>Family</span><svg
+        aria-hidden="true" viewBox="0 0 300 16" preserveAspectRatio="none">
+        <path pathLength="1" d="M2 13 Q115 -4 298 8" fill="none" stroke="#fa5a23" stroke-width="4" stroke-linecap="round" />
+      </svg></em><br />
+      <span>to</span> <span>Live</span> <span>like</span> <span>Christ</span>
+    </h1>
+    <div class="actions">
+      <a href="#jadwal">Lihat jadwal <span>↓</span></a>
+      <a href="#kontak">Hubungi kami</a>
+    </div>
+  </div>
+  <ChristmasBanner />
+</section>

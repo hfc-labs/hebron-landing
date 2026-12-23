@@ -1,0 +1,105 @@
+<div id="lokasi">
+  <section aria-labelledby="directions-title">
+    <div>
+      <h2 id="directions-title">Petunjuk <em>arah</em></h2>
+      <h3>Hebron Family Church</h3>
+      <address>
+        Kompleks Pasar Modern Paramount Blok L39, Jl. Boulevard Raya Gading Serpong,
+        Curug Sangereng, Kelapa Dua, Kab. Tangerang, Banten 15810
+      </address>
+      <a class="button" href="https://maps.app.goo.gl/UY8SnNihjiBwCWvm6">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+          <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+          <circle cx="12" cy="10" r="3" />
+        </svg>
+        Buka Google Maps ↗
+      </a>
+    </div>
+    <iframe
+      title="Peta lokasi GPdI Hebron Gading Serpong"
+      src="https://www.google.com/maps?cid=12761614219598690523&amp;hl=id&amp;z=17&amp;output=embed"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      allowfullscreen
+    ></iframe>
+    <ol>
+      <li>
+        <strong>Masuk ke Pasar Modern Paramount</strong>
+        Dari Jl. Boulevard Raya Gading Serpong, masuk ke kompleks Pasar Modern Paramount.
+      </li>
+      <li>
+        <strong>Cari Blok L39</strong>
+        Gereja berada di deretan ruko Blok L, nomor 39.
+      </li>
+      <li>
+        <strong>Parkir dan masuk</strong>
+        Gunakan area parkir umum di depan gereja. Tim penyambut akan menyapamu di pintu.
+      </li>
+    </ol>
+  </section>
+</div>
+
+<style>
+  iframe {
+    width: 100%;
+    height: clamp(300px, 32vw, 420px);
+    border: 0;
+    border-radius: 8px;
+  }
+  @media (min-width: 900px) {
+    iframe {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+  }
+  address {
+    font-style: normal;
+    line-height: 1.7;
+    max-width: 430px;
+  }
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+  li {
+    position: relative;
+    padding-left: 58px;
+    counter-increment: step;
+    line-height: 1.6;
+    color: #d7e5e6;
+  }
+  li:not(:last-child) {
+    padding-bottom: 28px;
+  }
+  li::before {
+    content: counter(step);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #83ccc5;
+    border-radius: 50%;
+    color: #83ccc5;
+    font-weight: 600;
+  }
+  li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 18px;
+    top: 44px;
+    bottom: 6px;
+    border-left: 1px dashed #83ccc591;
+  }
+  strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 18px;
+    color: #f8f6ea;
+  }
+</style>

@@ -1,0 +1,69 @@
+---
+import artwork from "../assets/christmas-title.svg?url";
+
+// Centerlines follow the original lettering in its 1030 × 404 coordinate space.
+// Each stroke has its own duration in milliseconds, including the short pen lifts.
+const celebrate = [
+  { ms: 248, d: "M269 71 C233 88 227 139 269 111 C302 89 349 0 298 8 C249 15 195 88 195 137 C195 198 279 188 317 118" },
+  { ms: 108, d: "M316 118 C344 113 365 102 363 84 Q358 66 333 91 C289 159 344 171 374 123" },
+  { ms: 136, d: "M374 123 Q393 82 406 58 C439 5 460 51 391 94 C367 137 366 152 391 147 Q406 145 418 119" },
+  { ms: 96, d: "M418 119 C433 111 474 103 464 77 Q458 66 446 76 C398 122 416 177 472 115" },
+  { ms: 164, d: "M472 115 C485 78 519 12 537 31 Q550 47 505 72 C472 133 463 159 505 135 C542 110 539 47 511 74 C496 105 534 116 558 82" },
+  { ms: 112, d: "M545 105 C560 85 577 31 563 58 Q553 76 589 71 C579 96 552 116 558 134 Q572 151 605 103" },
+  { ms: 116, d: "M651 85 C651 33 596 87 604 128 Q617 153 651 95 L668 61 C654 87 617 156 670 125 L688 95" },
+  { ms: 104, d: "M689 92 L728 18 L685 107 C672 141 703 142 726 101" },
+  { ms: 36, d: "M687 61 L738 57" },
+  { ms: 96, d: "M725 100 C755 93 774 86 774 64 Q773 48 752 63 C699 119 736 169 787 91" },
+];
+
+const hisSalvation = [
+  // His
+  { ms: 196, d: "M95 253 C90 298 12 377 18 295 C25 232 148 135 150 216 C155 269 81 413 45 358" },
+  { ms: 164, d: "M276 183 C221 167 149 313 168 369 C179 412 252 398 279 364" },
+  { ms: 76, d: "M97 298 C141 265 200 310 231 253" },
+  { ms: 76, d: "M235 250 C218 283 193 328 223 325 Q235 324 249 299" },
+  { ms: 96, d: "M249 299 Q270 248 301 249 C264 256 303 327 250 325 Q246 316 256 311 L250 325 Q292 331 313 285" },
+  { ms: 29, d: "M248 226 L240 242" },
+
+  // Salvation
+  { ms: 260, d: "M450 189 C435 146 343 157 345 212 C346 302 527 269 528 187 C528 160 490 160 484 193 C476 244 489 328 431 355 C362 388 323 300 373 238 C419 182 497 233 411 304" },
+  { ms: 108, d: "M551 258 C561 198 480 284 507 307 Q525 324 568 233 C556 257 526 304 550 308 Q565 310 583 279" },
+  { ms: 120, d: "M583 279 Q627 173 645 195 Q659 210 602 252 Q561 326 622 296 L645 250" },
+  { ms: 120, d: "M653 228 C637 259 610 301 636 304 C668 307 706 215 673 232 C651 254 690 280 712 246" },
+  { ms: 112, d: "M752 246 C756 201 696 251 707 292 Q722 318 772 221 C761 248 727 299 754 297 Q769 297 789 266" },
+  { ms: 92, d: "M789 266 L832 180 L788 270 C773 301 806 312 832 263" },
+  { ms: 34, d: "M787 224 L840 222" },
+  { ms: 68, d: "M853 216 L828 270 C815 300 852 305 869 266" },
+  { ms: 136, d: "M895 228 C879 232 850 297 882 292 C923 287 939 198 901 221 C887 249 930 268 957 229" },
+  { ms: 132, d: "M965 212 L927 293 C955 230 1020 182 987 244 C948 306 997 294 1018 249" },
+  { ms: 29, d: "M866 194 L855 209" },
+];
+
+let elapsed = 0;
+const paths = [...celebrate, ...hisSalvation].map(({ ms, d }) => {
+  const start = elapsed;
+  elapsed += ms;
+  return { d, ms, start };
+});
+---
+
+<svg class="lettering" viewBox="0 0 1030 404" role="img" lang="en"
+  aria-label="Celebrate His Salvation — Luke 1:46–47">
+  <defs>
+    <!-- Keep the lower loop of the C from revealing the next line early. -->
+    <clipPath id="top-line">
+      <path d="M0 0H1030V152H340L291 181H0Z" />
+    </clipPath>
+    <mask id="handwriting" maskUnits="userSpaceOnUse" x="0" y="0" width="1030" height="404">
+      <g fill="none" stroke="white" stroke-width="23" stroke-linecap="round" stroke-linejoin="round">
+        {paths.map(({ d, ms, start }, index) => (
+          <path d={d} pathLength="1" clip-path={index < celebrate.length ? "url(#top-line)" : undefined}
+            style={`--start:${start}ms;--duration:${ms}ms`} />
+        ))}
+      </g>
+      <rect class="verse" x="490" y="326" width="530" height="78" fill="white"
+        style={`--start:${elapsed}ms`} />
+    </mask>
+  </defs>
+  <image href={artwork} width="1030" height="404" />
+</svg>

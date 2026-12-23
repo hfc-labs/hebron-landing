@@ -1,0 +1,19 @@
+---
+interface Props {
+  whatsapp: string;
+}
+const { whatsapp } = Astro.props;
+---
+
+<section id="kontak">
+  <div>
+    <h2>Hubungi kami</h2>
+    <a class="button" href={whatsapp}>Chat via WhatsApp ↗</a>
+  </div>
+  <div>
+    <h3>Sekretariat Hebron</h3>
+    <a href={whatsapp}>0813-8724-3736</a>
+    <a href="tel:+6282194200174">0821-9420-0174</a>
+    <a href="https://www.instagram.com/gpdigadingserpong">@gpdigadingserpong ↗</a>
+  </div>
+</section>
