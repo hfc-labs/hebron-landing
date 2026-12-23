@@ -1,0 +1,173 @@
+---
+import { Image } from "astro:assets";
+import crowd from "../assets/GOOD-1144.jpg";
+import choir from "../assets/DSC01461.jpg";
+import prayer from "../assets/GOOD-936.jpg";
+import worship from "../assets/DSC08229.jpg";
+
+const slides = [
+  { src: crowd, position: "63% 94%", tint: "#c0dce4" },
+  { src: choir, position: "48% 48%", tint: "#829eae" },
+  { src: prayer, position: "44% 50%", tint: "#c6dfe5" },
+  { src: worship, position: "84% 45%", tint: "#7996a9" },
+];
+---
+
+<div class="hero-photo" aria-hidden="true">
+  {slides.map(({ src, position, tint }, index) => (
+    <div class:list={["slide", { current: index === 0 }]}
+      style={`--position: ${position}; --tint: ${tint}`}>
+      <Image
+        src={src}
+        alt=""
+        width={1920}
+        widths={[960, 1440, 1920, 2560]}
+        sizes="(max-width: 600px) 115vw, (max-aspect-ratio: 3/2) 150vh, 100vw"
+        format="webp"
+        quality={80}
+        loading="eager"
+        fetchpriority={index === 0 ? "high" : "auto"}
+      />
+    </div>
+  ))}
+</div>
+
+<button hidden type="button" class="playback" aria-label="Jeda pergantian foto">
+  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+    <path class="pause" d="M4 2h2.5v12H4zm5.5 0H12v12H9.5z" />
+    <path class="play" d="M4 2v12l10-6z" />
+  </svg>
+</button>
+
+<script>
+  const slides = [...document.querySelectorAll<HTMLElement>(".hero-photo .slide")];
+  const playback = document.querySelector<HTMLButtonElement>(".hero .playback")!;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let paused = reduced.matches;
+  let visible = false;
+  let active = 0;
+  let timer: number;
+
+  function schedule() {
+    clearTimeout(timer);
+    if (!paused && visible && !document.hidden && !document.documentElement.classList.contains("preloading")) {
+      timer = window.setTimeout(advance, 7500);
+    }
+  }
+
+  async function advance() {
+    // Leave the current slide visible if a photo is slow or unavailable.
+    for (let step = 1; step < slides.length; step++) {
+      const next = (active + step) % slides.length;
+      const photo = slides[next].querySelector("img")!;
+      try {
+        await photo.decode();
+      } catch {
+        continue;
+      }
+      if (paused || !visible || document.hidden) return;
+
+      slides.forEach((slide, i) => {
+        slide.classList.toggle("previous", i === active);
+        slide.classList.toggle("current", i === next);
+      });
+      active = next;
+      schedule();
+      return;
+    }
+    playback.hidden = true;
+  }
+
+  function setPaused(value: boolean) {
+    paused = value;
+    playback.classList.toggle("paused", paused);
+    playback.setAttribute("aria-label", paused ? "Putar pergantian foto" : "Jeda pergantian foto");
+    schedule();
+  }
+
+  playback.addEventListener("click", () => setPaused(!paused));
+  reduced.addEventListener("change", () => setPaused(reduced.matches));
+  window.addEventListener("hero-ready", schedule, { once: true });
+  document.addEventListener("visibilitychange", schedule);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    schedule();
+  }).observe(document.querySelector(".hero")!);
+
+  setPaused(paused);
+  playback.hidden = false;
+</script>
+
+<style>
+  .hero-photo, .slide, .hero-photo::after {
+    position: absolute;
+    inset: 0;
+  }
+  .hero-photo {
+    z-index: -1;
+    pointer-events: none;
+    background: #082537;
+  }
+  .slide {
+    isolation: isolate;
+    background: var(--tint);
+    visibility: hidden;
+  }
+  .slide.current, .slide.previous {
+    visibility: visible;
+  }
+  .slide.current {
+    z-index: 1;
+  }
+  .slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--position);
+    mix-blend-mode: multiply;
+  }
+  .hero-photo::after {
+    content: "";
+    z-index: 2;
+    background: linear-gradient(180deg, #04192899, #071f3245 27%, #0826395c 58%, #03182180);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-photo:has(.previous) .current {
+      animation: crossfade 1.5s ease-in-out;
+    }
+    @keyframes crossfade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  }
+  .playback:not([hidden]) {
+    display: grid;
+    place-items: center;
+    align-self: flex-end;
+    margin: -24px max(20px, 50% - 560px) 4px 0;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+    color: #f8f6ea;
+    background: #0419284d;
+    border: 0;
+    border-radius: 50%;
+  }
+  .playback:hover {
+    background: #04192880;
+  }
+  .playback:focus-visible {
+    outline: 2px solid currentColor;
+  }
+  @media (max-height: 520px) and (orientation: landscape) {
+    .playback:not([hidden]) {
+      position: absolute;
+      right: 0;
+      top: 50%;
+    }
+  }
+  .playback:not(.paused) .play, .paused .pause {
+    display: none;
+  }
+</style>

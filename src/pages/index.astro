@@ -6,7 +6,6 @@ import Divisions from "../components/Divisions.astro";
 import Directions from "../components/Directions.astro";
 import Contact from "../components/Contact.astro";
 import icon from "../../hebron.svg?url";
-import photo from "../../hero-placeholder.jpg?url";
 import "../styles/site.css";
 import "../styles/intro.css";
 
@@ -20,7 +19,6 @@ const whatsapp = "https://wa.me/6281387243736?text=Shalom%2C%20saya%20ingin%20be
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="description" content="Gereja keluarga di Gading Serpong. Ibadah Raya setiap Minggu pukul 07.30, 10.00, dan 17.30 WIB." />
     <link rel="icon" href={icon} />
-    <link rel="preload" href={photo} as="image" fetchpriority="high" />
     <title>Hebron Family Church — GPdI Hebron Gading Serpong</title>
     <script is:inline>
       // Opt into motion before first paint. Without JS the finished page is visible.
@@ -28,20 +26,47 @@ const whatsapp = "https://wa.me/6281387243736?text=Shalom%2C%20saya%20ingin%20be
       if (!location.hash && motion.matches) {
         const root = document.documentElement;
         const controller = new AbortController();
+        const { signal } = controller;
+        let logoReady = false;
+        let assetsReady = false;
+
+        function reveal() {
+          if (!root.classList.contains("preloading")) return;
+          clearTimeout(fallback);
+          root.classList.remove("preloading");
+          window.dispatchEvent(new Event("hero-ready"));
+        }
+
         const finish = () => {
+          reveal();
           root.classList.remove("opening");
           controller.abort();
         };
-        root.classList.add("opening");
-        motion.addEventListener("change", finish, { signal: controller.signal });
+
+        root.classList.add("opening", "preloading");
+        // Keep the site usable if an image stalls.
+        const fallback = setTimeout(reveal, 8000);
+        // Wait for page images independently of the lazy Google Maps frame.
+        document.addEventListener("DOMContentLoaded", async () => {
+          const images = document.querySelectorAll("img, svg image");
+          await Promise.allSettled(Array.from(images, image => image.decode?.()));
+          assetsReady = true;
+          if (logoReady) reveal();
+        }, { once: true, signal });
+
+        motion.addEventListener("change", finish, { signal });
         for (const event of ["click", "keydown", "scroll", "wheel", "touchmove", "pagehide"]) {
-          window.addEventListener(event, finish, { passive: true, signal: controller.signal });
+          window.addEventListener(event, finish, { passive: true, signal });
         }
         window.addEventListener("animationend", (event) => {
+          if (event.animationName === "trace-mark") {
+            logoReady = true;
+            if (assetsReady) reveal();
+          }
           if (event.animationName === "banner-fade" && event.target.matches("#handwriting .verse")) {
             finish();
           }
-        }, { signal: controller.signal });
+        }, { signal });
       }
     </script>
   </head>

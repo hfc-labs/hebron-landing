@@ -1,3 +1,8 @@
+---
+const mapUrl = "https://www.google.com/maps?cid=12761614219598690523&hl=id&z=17&output=embed";
+const mapTitle = "Peta lokasi GPdI Hebron Gading Serpong";
+---
+
 <div id="lokasi">
   <section aria-labelledby="directions-title">
     <div>
@@ -17,12 +22,15 @@
       </a>
     </div>
     <iframe
-      title="Peta lokasi GPdI Hebron Gading Serpong"
-      src="https://www.google.com/maps?cid=12761614219598690523&amp;hl=id&amp;z=17&amp;output=embed"
+      title={mapTitle}
+      data-src={mapUrl}
       loading="lazy"
       referrerpolicy="no-referrer-when-downgrade"
       allowfullscreen
     ></iframe>
+    <noscript>
+      <iframe title={mapTitle} src={mapUrl} allowfullscreen></iframe>
+    </noscript>
     <ol>
       <li>
         <strong>Masuk ke Pasar Modern Paramount</strong>
@@ -40,7 +48,21 @@
   </section>
 </div>
 
+<script>
+  const map = document.querySelector<HTMLIFrameElement>("#lokasi iframe[data-src]")!;
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    map.src = map.dataset.src!;
+    observer.disconnect();
+  }, { rootMargin: "400px" });
+  observer.observe(map);
+</script>
+
 <style>
+  @media (scripting: none) {
+    iframe[data-src] { display: none; }
+    noscript { display: contents; }
+  }
   iframe {
     width: 100%;
     height: clamp(300px, 32vw, 420px);

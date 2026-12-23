@@ -117,14 +117,6 @@ nav a {
   margin-block: auto;
   padding: 106px 16px 32px;
 }
-.hero-photo {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    linear-gradient(180deg, #071f32ac, #08263966 25%, #08263988 62%, #071d2c55),
-    url("../../hero-placeholder.jpg") center / cover no-repeat #173f55;
-}
 .hero h1 {
   text-shadow: 0 2px 22px #071f3240;
 }
@@ -140,9 +132,6 @@ nav a {
   }
 }
 @media (max-aspect-ratio: 3/4) {
-  .hero-photo {
-    background-position: 20% center;
-  }
   .hero h1 {
     font-size: min(14vw, 10svh);
     line-height: 1.12;

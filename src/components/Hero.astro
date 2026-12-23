@@ -1,10 +1,10 @@
 ---
+import HeroSlideshow from "./HeroSlideshow.astro";
 import ChristmasBanner from "./ChristmasBanner.astro";
 import markSvg from "../../hebron-white.svg?raw";
 ---
 
 <section class="hero">
-  <div class="hero-photo" aria-hidden="true"></div>
   <div class="intro" aria-hidden="true">
     <div class="signature">
       <div class="mark">
@@ -28,5 +28,6 @@ import markSvg from "../../hebron-white.svg?raw";
       <a href="#kontak">Hubungi kami</a>
     </div>
   </div>
+  <HeroSlideshow />
   <ChristmasBanner />
 </section>

@@ -9,11 +9,20 @@
     --ease-in-out: cubic-bezier(0.65, 0, 0.2, 1);
   }
 
-  .opening .hero-photo {
-    animation: settle-photo 3.3s var(--ease-out) both;
+  /* Only the logo, name and light animate during loading. All other
+     delays start when the logo trace and the eager assets are ready. */
+  .preloading :is(header, .intro, .signature, .hero-photo, .hero-copy *,
+    .playback, .christmas, .christmas *),
+  .preloading .intro::before,
+  .preloading .intro::after {
+    animation-play-state: paused !important;
   }
 
-  /* A translucent veil keeps the stage light visible behind the mark. */
+  .opening .hero-photo {
+    animation: settle-photo 2.2s var(--ease-out) both;
+  }
+
+  /* Keep the splash opaque until the reveal, even as the first photo decodes. */
   .opening .intro {
     display: grid;
     place-items: center;
@@ -22,11 +31,11 @@
     z-index: 1;
     background: radial-gradient(
       ellipse at 50% 46%,
-      #073443a6,
-      #041927de 70%,
-      #04141ef5
+      #103c49,
+      #082634 43%,
+      #04141e 85%
     );
-    animation: dissolve 0.95s 1.12s var(--ease-in-out) both;
+    animation: dissolve 0.95s 0.05s var(--ease-in-out) both;
   }
 
   .opening .intro::before,
@@ -37,7 +46,7 @@
     height: 16%;
     background: #020e15;
     transform-origin: top;
-    animation: open-frame 0.94s 1.07s var(--ease-in-out) both;
+    animation: open-frame 0.94s var(--ease-in-out) both;
   }
   .opening .intro::after {
     inset: auto 0 0;
@@ -53,7 +62,7 @@
     text-transform: uppercase;
     letter-spacing: 0.34em;
     padding-left: 0.34em;
-    animation: recede 0.65s 1.18s ease-in both;
+    animation: recede 0.65s 0.11s ease-in both;
   }
   .signature span {
     animation: focus-in 0.85s 0.28s var(--ease-out) both;
@@ -114,26 +123,29 @@
   }
 
   .opening h1 span {
-    animation: focus-in 0.94s 1.48s var(--ease-out) both;
+    animation: focus-in 0.94s 0.41s var(--ease-out) both;
   }
   .opening h1 em span {
-    animation-delay: 1.61s;
+    animation-delay: 0.54s;
   }
   .opening h1 br ~ span {
-    animation-delay: 1.76s;
+    animation-delay: 0.69s;
   }
   .opening h1 path {
-    animation: underline 0.7s 2.06s var(--ease-in-out) both;
+    animation: underline 0.7s 0.99s var(--ease-in-out) both;
   }
   .opening header {
-    animation: arrive 0.8s 1.8s var(--ease-out) both;
+    animation: arrive 0.8s 0.73s var(--ease-out) both;
   }
   .opening .actions {
-    animation: arrive 0.78s 2s var(--ease-out) both;
+    animation: arrive 0.78s 0.93s var(--ease-out) both;
   }
 
+  .opening .playback {
+    animation: arrive .7s 1.23s var(--ease-out) both;
+  }
   .opening .christmas {
-    --banner-start: 3s;
+    --banner-start: 1.93s;
     animation: banner-fade .5s var(--banner-start) var(--ease-out) both;
   }
 
