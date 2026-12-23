@@ -70,6 +70,13 @@ const sparkles = [
   <div class="register">Daftar sekarang <span aria-hidden="true">↗</span></div>
 </a>
 
+<script>
+  // Looping animations keep the main thread busy even when scrolled out of view.
+  new IntersectionObserver(([entry]) => {
+    entry.target.classList.toggle("offscreen", !entry.isIntersecting);
+  }).observe(document.querySelector(".christmas")!);
+</script>
+
 <style>
   .christmas {
     position: relative;
@@ -118,6 +125,9 @@ const sparkles = [
     }
     .star {
       animation: shimmer 6.4s ease-in-out -2s infinite;
+    }
+    .offscreen :is(.sparkle, .star) {
+      animation-play-state: paused;
     }
   }
   @keyframes twinkle {

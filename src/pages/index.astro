@@ -46,9 +46,9 @@ const whatsapp = "https://wa.me/6281387243736?text=Shalom%2C%20saya%20ingin%20be
         root.classList.add("opening", "preloading");
         // Keep the site usable if an image stalls.
         const fallback = setTimeout(reveal, 8000);
-        // Wait for page images independently of the lazy Google Maps frame.
+        // Wait only for what the reveal shows; the slideshow decodes later photos itself.
         document.addEventListener("DOMContentLoaded", async () => {
-          const images = document.querySelectorAll("img, svg image");
+          const images = document.querySelectorAll(".slide.current img, svg image");
           await Promise.allSettled(Array.from(images, image => image.decode?.()));
           assetsReady = true;
           if (logoReady) reveal();
